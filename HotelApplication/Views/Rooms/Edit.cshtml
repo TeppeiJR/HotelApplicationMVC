@@ -1,0 +1,95 @@
+﻿@using HotelApplication.Models.Entities
+@model HotelApplication.Models.Dtos.Room.RoomCreateDto
+@{
+    ViewData["Title"] = "Редагування кімнати";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-edit"></i> Редагування номеру</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <input type="hidden" name="id" value="@ViewBag.RoomId" />
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="RoomNumber" class="form-label">Номер кімнати</label>
+                                <input asp-for="RoomNumber" class="form-control" type="number" />
+                                <span asp-validation-for="RoomNumber" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Capacity" class="form-label">Місткість (осіб)</label>
+                                <input asp-for="Capacity" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="Capacity" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Type" class="control-label">Тип кімнати</label>
+                                <select asp-for="Type" class="form-select" asp-items="@(new SelectList(ViewBag.RoomTypes))"></select>
+                                <span asp-validation-for="Type" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="control-label">Статус</label>
+                                <select asp-for="Status" class="form-select" asp-items="@(new SelectList(ViewBag.RoomStatuses))"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PricePerNight" class="form-label">Ціна за ніч (грн)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₴</span>
+                                <input asp-for="PricePerNight" class="form-control" type="number" step="0.01" />
+                            </div>
+                            <span asp-validation-for="PricePerNight" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Опис</label>
+                            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" asp-for="HasWifi" id="wifiCheck">
+                                    <label class="form-check-label" for="wifiCheck"><i class="fas fa-wifi"></i> Wi-Fi</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" asp-for="HasAC" id="acCheck">
+                                    <label class="form-check-label" for="acCheck"><i class="fas fa-wind"></i> Кондиціонер</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFile" class="form-label">Оновити фото</label>
+                            <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Назад</a>
+                            <button type="submit" class="btn btn-warning px-4">Зберегти зміни</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

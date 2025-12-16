@@ -1,0 +1,151 @@
+﻿@model HotelApplication.Models.ViewModels.UserProfileViewModel
+
+@{
+    ViewData["Title"] = "Мій кабінет";
+}
+
+<div class="container py-5">
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <div class="mb-2">
+                        <i class="fas fa-user-circle fa-4x"></i>
+                    </div>
+                    <h5 class="mb-0">@Model.FirstName @Model.LastName</h5>
+                    <small>@Model.Email</small>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdateProfile" method="post">
+                        <input type="hidden" asp-for="Email" /> <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FirstName" class="form-label text-muted small">Ім'я</label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LastName" class="form-label text-muted small">Прізвище</label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label asp-for="Age" class="form-label text-muted small">Вік</label>
+                                <input asp-for="Age" type="number" class="form-control" />
+                                <span asp-validation-for="Age" class="text-danger"></span>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label text-muted small">Телефон</label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="+380..." />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Зберегти зміни
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 text-primary"><i class="fas fa-history"></i> Історія бронювань</h5>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.BookingHistory != null && Model.BookingHistory.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Номер</th>
+                                        <th>Заїзд</th>
+                                        <th>Виїзд</th>
+                                        <th>Сума</th>
+                                        <th>Статус</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.BookingHistory)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="fw-bold">@booking.RoomInfo</span>
+                                            </td>
+                                            <td>@booking.CheckInDate.ToShortDateString()</td>
+                                            <td>@booking.CheckOutDate.ToShortDateString()</td>
+                                            <td>₴@booking.TotalPrice.ToString("N0")</td>
+                                            <td>
+                                                @if (booking.IsPaid)
+                                                {
+                                                    <span class="badge bg-success">Оплачено</span>
+                                                }
+                                                else if (booking.IsCancelled)
+                                                {
+                                                    <span class="badge bg-secondary">Скасовано</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">Очікує</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="d-flex gap-1">
+                                                    <a asp-action="BookingDetails" asp-route-id="@booking.Id" class="btn btn-sm btn-outline-info" title="Деталі">
+                                                        <i class="fas fa-info-circle"></i>
+                                                    </a>
+
+                                                    @if (!booking.IsPaid && !booking.IsCancelled)
+                                                    {
+                                                        <form asp-action="PayBooking" asp-route-id="@booking.Id" method="post">
+                                                            <button type="submit" class="btn btn-sm btn-success" title="Оплатити" onclick="return confirm('Підтвердити оплату @booking.TotalPrice грн?')">
+                                                                <i class="fas fa-credit-card"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+
+                                                    @if (!booking.IsCancelled && booking.CheckOutDate >= DateTime.Today)
+                                                    {
+                                                        <form asp-action="CancelBooking" asp-route-id="@booking.Id" method="post">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="Скасувати" onclick="return confirm('Ви впевнені, що хочете скасувати це бронювання?')">
+                                                                <i class="fas fa-times"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="text-muted mb-3"><i class="fas fa-suitcase fa-3x"></i></div>
+                            <p class="text-muted">У вас ще немає бронювань.</p>
+                            <a asp-controller="Home" asp-action="Catalog" class="btn btn-outline-primary">Знайти номер</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

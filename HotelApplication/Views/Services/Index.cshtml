@@ -1,0 +1,103 @@
+﻿@model IEnumerable<HotelApplication.Models.Dtos.Service.ServiceDto>
+@{
+    ViewData["Title"] = "Послуги";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 text-gray-800"><i class="fas fa-concierge-bell"></i> Додаткові послуги</h1>
+        <a asp-action="Create" class="btn btn-primary shadow-sm">
+            <i class="fas fa-plus"></i> Нова послуга
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" style="table-layout: fixed;">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 25%;">Назва</th>
+                            <th style="width: 40%;">Опис</th>
+                            <th style="width: 15%;">Ціна</th>
+                            <th class="text-end" style="width: 20%;">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">@item.Name</td>
+
+                                <td class="text-muted small text-truncate" title="@item.Description">
+                                    @if (!string.IsNullOrEmpty(item.Description))
+                                    {
+                                        @item.Description
+                                    }
+                                    else
+                                    {
+                                        <span class="fst-italic opacity-50">- немає -</span>
+                                    }
+                                </td>
+
+                                <td class="fw-bold text-success">₴@item.Price.ToString("N2")</td>
+                                <td class="text-end">
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Редагувати">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete"
+                                                data-url="@Url.Action("GetDeletePartial", new { id = item.Id })" title="Видалити">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-concierge-bell fa-3x mb-3 opacity-25"></i>
+                        <p>Список послуг порожній</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-danger" role="status"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.btn-delete').click(function () {
+                var url = $(this).data('url');
+                var modal = $('#deleteModal');
+
+                modal.find('.modal-content').html(`
+                    <div class="modal-body text-center py-5">
+                        <div class="spinner-border text-danger" role="status"></div>
+                    </div>`);
+
+                var bootstrapModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+                bootstrapModal.show();
+
+                $.get(url, function (data) {
+                    modal.find('.modal-content').html(data);
+                });
+            });
+        });
+    </script>
+}

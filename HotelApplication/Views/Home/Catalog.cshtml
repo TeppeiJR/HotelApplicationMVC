@@ -1,0 +1,128 @@
+﻿@model IEnumerable<HotelApplication.Models.Dtos.Room.RoomDto>
+@{
+    ViewData["Title"] = "Каталог номерів";
+
+    bool hasFilter = !string.IsNullOrEmpty(Context.Request.Query["checkIn"]) ||
+                     !string.IsNullOrEmpty(Context.Request.Query["type"]);
+}
+
+<div class="py-5 mb-5 text-center shadow-sm position-relative"
+     style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; color: white;">
+    <div class="container position-relative z-1">
+        <h1 class="fw-bold display-4">Каталог номерів</h1>
+        <p class="lead mb-0 opacity-75">@ViewBag.CategoryTitle</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card shadow-sm border-0 mb-5 mt-n5 position-relative" style="top: -30px; z-index: 10;">
+        <div class="card-body p-4">
+            <form method="get" asp-action="Catalog" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold text-muted small">Дата заїзду</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-calendar-alt text-primary"></i></span>
+                        <input type="date" name="checkIn" class="form-control" value="@ViewBag.CheckIn" required>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold text-muted small">Дата виїзду</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-calendar-check text-primary"></i></span>
+                        <input type="date" name="checkOut" class="form-control" value="@ViewBag.CheckOut" required>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold text-muted small">Категорія</label>
+                    <select name="type" class="form-select">
+                        <option value="">Всі категорії</option>
+                        @foreach (var type in Enum.GetNames(typeof(HotelApplication.Models.Entities.RoomType)))
+                        {
+                            <!option value="@type" @(ViewBag.SelectedType == type ? "selected" : "")>@type</!option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-warning flex-grow-1 fw-bold shadow-sm text-dark">
+                        <i class="fas fa-search me-2"></i> Перевірити
+                    </button>
+
+                    @if (hasFilter)
+                    {
+                        <a asp-action="Catalog" class="btn btn-light border shadow-sm" title="Скинути фільтр">
+                            <i class="fas fa-times text-danger"></i>
+                        </a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-search fa-4x text-muted mb-3 opacity-25"></i>
+            <h3>Вільних номерів не знайдено.</h3>
+            <p class="text-muted">Спробуйте змінити дати або категорію.</p>
+            <a asp-action="Catalog" class="btn btn-outline-primary mt-2">Скинути фільтр</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var room in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow border-0 hover-effect">
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(room.Image))
+                            {
+                                <img src="@room.Image" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Номер">
+                            }
+                            else
+                            {
+                                <div class="bg-light text-center d-flex align-items-center justify-content-center" style="height: 250px;">
+                                    <i class="fas fa-bed fa-3x text-muted opacity-25"></i>
+                                </div>
+                            }
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="badge bg-success shadow">Доступний</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold text-primary">@room.Type</h4>
+                            <div class="mb-3 text-muted small">
+                                <span class="me-3"><i class="fas fa-door-open me-1"></i> №@room.RoomNumber</span>
+                                <span><i class="fas fa-user-friends me-1"></i> @room.Capacity місць</span>
+                            </div>
+                            <p class="card-text text-muted text-truncate">@room.Description</p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-4 px-4 d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">Ціна за добу</small>
+                                <span class="fs-4 fw-bold text-dark">₴@room.PricePerNight.ToString("N0")</span>
+                            </div>
+
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@room.Id" class="btn btn-outline-primary btn-sm px-3 rounded-pill">Детальніше</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .hover-effect {
+        transition: transform 0.3s;
+    }
+
+        .hover-effect:hover {
+            transform: translateY(-5px);
+        }
+</style>

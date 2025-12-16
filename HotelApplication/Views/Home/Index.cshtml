@@ -1,0 +1,132 @@
+﻿@model IEnumerable<HotelApplication.Models.Dtos.Room.RoomDto>
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div id="hotelCarousel" class="carousel slide mb-5 shadow rounded overflow-hidden" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#hotelCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="5000">
+            <img src="~/images/hotel/slide1.jpg"
+                 class="d-block w-100" style="height: 600px; object-fit: cover; filter: brightness(0.7);" alt="Grand Hotel Exterior">
+            <div class="carousel-caption d-none d-md-block pb-5">
+                <h1 class="display-3 fw-bold">Grand Hotel</h1>
+                <p class="fs-4 text-white">Розкішний відпочинок серед гірських вершин.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+            <img src="~/images/hotel/slide2.jpg"
+                 class="d-block w-100" style="height: 600px; object-fit: cover; filter: brightness(0.7);" alt="Cozy Room">
+            <div class="carousel-caption d-none d-md-block pb-5">
+                <h2 class="display-4 fw-bold">Затишок та Комфорт</h2>
+                <p class="fs-4 text-white">Прокидайтеся з неймовірним видом на природу.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+            <img src="~/images/hotel/slide3.jpg"
+                 class="d-block w-100" style="height: 600px; object-fit: cover; filter: brightness(0.7);" alt="Restaurant">
+            <div class="carousel-caption d-none d-md-block pb-5">
+                <h2 class="display-4 fw-bold">Вишукана Кухня</h2>
+                <p class="fs-4 text-white">Насолоджуйтесь смаками в нашому панорамному ресторані.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#hotelCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Попередній</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#hotelCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Наступний</span>
+    </button>
+</div>
+
+<div class="container mb-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded shadow-sm h-100 border-top border-4 border-primary">
+                <div class="mb-3 text-primary"><i class="fas fa-wifi fa-3x"></i></div>
+                <h5>Швидкий Wi-Fi</h5>
+                <p class="text-muted small">Безкоштовний доступ до інтернету на всій території готелю.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded shadow-sm h-100 border-top border-4 border-primary">
+                <div class="mb-3 text-primary"><i class="fas fa-concierge-bell fa-3x"></i></div>
+                <h5>Цілодобовий сервіс</h5>
+                <p class="text-muted small">Рецепція працює 24/7, щоб виконати будь-яке ваше прохання.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded shadow-sm h-100 border-top border-4 border-primary">
+                <div class="mb-3 text-primary"><i class="fas fa-utensils fa-3x"></i></div>
+                <h5>Ресторан</h5>
+                <p class="text-muted small">Сніданки, обіди та вечері від шеф-кухаря.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-2">
+        <h2 class="text-gray-800 fw-bold m-0"><span class="text-primary">Гарячі</span> пропозиції</h2>
+        <a asp-action="Catalog" class="text-decoration-none fw-bold">Дивитися всі номери <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var room in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow border-0 room-card overflow-hidden">
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(room.Image))
+                            {
+                                <img src="@room.Image" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Номер">
+                            }
+                            else
+                            {
+                                <div class="bg-light text-center d-flex align-items-center justify-content-center text-secondary" style="height: 250px;">
+                                    <i class="fas fa-bed fa-4x opacity-25"></i>
+                                </div>
+                            }
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="badge bg-success shadow">Вільний</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold text-primary mb-0">@room.Type</h5>
+                                <small class="text-muted"><i class="fas fa-user"></i> до @room.Capacity</small>
+                            </div>
+                            <p class="card-text text-muted small text-truncate">№@room.RoomNumber • @room.Description</p>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                <span class="fs-4 fw-bold text-dark">₴@room.PricePerNight.ToString("N0")</span>
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@room.Id" class="btn btn-outline-primary btn-sm px-3 rounded-pill">Детальніше</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 bg-light rounded">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <p class="text-muted">На жаль, немає вільних номерів для відображення.</p>
+        </div>
+    }
+</div>

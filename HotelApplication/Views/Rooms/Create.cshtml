@@ -1,0 +1,106 @@
+﻿@using HotelApplication.Models.Entities
+@model HotelApplication.Models.Dtos.Room.RoomCreateDto
+@{
+    ViewData["Title"] = "Створення кімнати";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Нова кімната</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="RoomNumber" class="form-label">Номер кімнати</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-hashtag"></i></span>
+                                    <input asp-for="RoomNumber" class="form-control" type="number" placeholder="0" />
+                                </div>
+                                <span asp-validation-for="RoomNumber" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Capacity" class="form-label">Місткість (осіб)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-users"></i></span>
+                                    <input asp-for="Capacity" class="form-control" type="number" min="1" placeholder="0" />
+                                </div>
+                                <span asp-validation-for="Capacity" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Type" class="control-label">Тип кімнати</label>
+                                <select asp-for="Type" class="form-select" asp-items="@(new SelectList(ViewBag.RoomTypes))">
+                                    <option value="">-- Оберіть тип --</option>
+                                </select>
+                                <span asp-validation-for="Type" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="control-label">Статус</label>
+                                <select asp-for="Status" class="form-select" asp-items="@(new SelectList(ViewBag.RoomStatuses))"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PricePerNight" class="form-label">Ціна за ніч (грн)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₴</span>
+                                <input asp-for="PricePerNight" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="PricePerNight" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Опис</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Опишіть зручності та вигляд..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-check form-switch p-3 border rounded bg-light">
+                                    <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="HasWifi" id="wifiCheck">
+                                    <label class="form-check-label" for="wifiCheck"><i class="fas fa-wifi text-primary"></i> Є Wi-Fi</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check form-switch p-3 border rounded bg-light">
+                                    <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="HasAC" id="acCheck">
+                                    <label class="form-check-label" for="acCheck"><i class="fas fa-wind text-info"></i> Є Кондиціонер</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFile" class="form-label">Фото кімнати (необов'язково)</label>
+                            <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Назад
+                            </a>
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="fas fa-save"></i> Створити
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

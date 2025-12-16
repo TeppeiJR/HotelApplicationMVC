@@ -1,0 +1,136 @@
+﻿@using HotelApplication.Models.Dtos.Service
+@model HotelApplication.Models.Dtos.Room.RoomDto
+@{
+    ViewData["Title"] = $"Номер {Model.RoomNumber}";
+}
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Головна</a></li>
+            <li class="breadcrumb-item"><a asp-action="Catalog" class="text-decoration-none">Номери</a></li>
+            <li class="breadcrumb-item active" aria-current="page">№ @Model.RoomNumber</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm overflow-hidden mb-4">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image" class="w-100" style="height: 500px; object-fit: cover;" alt="Фото номера">
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center text-secondary" style="height: 400px;">
+                        <div class="text-center">
+                            <i class="fas fa-image fa-4x mb-3 opacity-25"></i>
+                            <p>Фото відсутнє</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <h2 class="fw-bold text-gray-800 mb-3">@Model.Type <span class="text-primary">№@Model.RoomNumber</span></h2>
+
+            <div class="d-flex gap-3 mb-4">
+                <span class="badge bg-light text-dark border px-3 py-2 fs-6">
+                    <i class="fas fa-user-friends me-2"></i> До @Model.Capacity гостей
+                </span>
+                @if (Model.HasWifi)
+                {
+                    <span class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 fs-6">
+                        <i class="fas fa-wifi me-2"></i> Wi-Fi
+                    </span>
+                }
+                @if (Model.HasAC)
+                {
+                    <span class="badge bg-info bg-opacity-10 text-info border border-info px-3 py-2 fs-6">
+                        <i class="fas fa-snowflake me-2"></i> Кондиціонер
+                    </span>
+                }
+            </div>
+
+            <h5 class="fw-bold">Опис номера</h5>
+            <p class="text-muted lh-lg mb-5">
+                @(string.IsNullOrEmpty(Model.Description) ? "Опис відсутній." : Model.Description)
+            </p>
+
+            <h5 class="fw-bold mb-3">Доступні послуги (за додаткову плату)</h5>
+            <div class="row g-3">
+                @if (ViewBag.Services != null)
+                {
+                    foreach (var service in (IEnumerable<ServiceDto>)ViewBag.Services)
+                    {
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 border rounded bg-light h-100">
+                                <i class="fas fa-check-circle text-primary me-3 fa-lg"></i>
+                                <div>
+                                    <div class="fw-bold">@service.Name</div>
+                                    <div class="text-success fw-bold small mt-1">+₴@service.Price.ToString("N0")</div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0 sticky-top" style="top: 2rem;">
+                <div class="card-body p-4">
+                    <h5 class="card-title text-muted text-uppercase small fw-bold mb-3">Вартість проживання</h5>
+                    <div class="d-flex align-items-baseline mb-3">
+                        <span class="display-5 fw-bold text-primary">₴@Model.PricePerNight.ToString("N0")</span>
+                        <span class="text-muted ms-2">/ ніч</span>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="vstack gap-2 mb-4">
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Статус:</span>
+                            @if (Model.Status == "Available")
+                            {
+                                <span class="text-success fw-bold"><i class="fas fa-check-circle"></i> Вільний</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold"><i class="fas fa-times-circle"></i> Зайнятий</span>
+                            }
+                        </div>
+                    </div>
+
+                    @if (Model.Status != "Available")
+                    {
+                        <button class="btn btn-secondary w-100 btn-lg shadow-sm" disabled>
+                            Зайнято
+                        </button>
+                    }
+                    else
+                    {
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Bookings" asp-action="BookRoom" asp-route-roomId="@Model.Id"
+                               class="btn btn-primary w-100 btn-lg shadow-sm">
+                                Забронювати зараз
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login"
+                               asp-route-returnUrl="@Url.Action("BookRoom", "Bookings", new { roomId = Model.Id })"
+                               class="btn btn-outline-primary w-100 btn-lg shadow-sm">
+                                <i class="fas fa-sign-in-alt me-2"></i> Увійдіть для бронювання
+                            </a>
+                        }
+                    }
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted"><i class="fas fa-phone-alt me-1"></i> Рецепція: +380 99 123 45 67</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

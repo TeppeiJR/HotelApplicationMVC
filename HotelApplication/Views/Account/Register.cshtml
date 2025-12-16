@@ -1,0 +1,95 @@
+﻿@model HotelApplication.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Реєстрація";
+}
+
+<style>
+    body {
+        background: url('/images/hotel/auth-bg.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+    .card {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(5px);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h4 class="mb-0"><i class="fas fa-user-plus"></i> Реєстрація</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label asp-for="FirstName" class="form-label">Ім'я</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="Іван" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="LastName" class="form-label">Прізвище</label>
+                                <input asp-for="LastName" class="form-control" placeholder="Петренко" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label">Вік</label>
+                            <input asp-for="Age" type="number" class="form-control" />
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="example@mail.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Номер телефону</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+380971234567" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            <small class="text-muted">Формат: +380XXXXXXXXX</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">Пароль</label>
+                            <div class="input-group">
+                                <input asp-for="Password" type="password" class="form-control" />
+                                <button type="button" class="btn btn-outline-secondary btn-toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ConfirmPassword" class="form-label">Підтвердження пароля</label>
+                            <div class="input-group">
+                                <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                                <button type="button" class="btn btn-outline-secondary btn-toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 fw-bold">Створити акаунт</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

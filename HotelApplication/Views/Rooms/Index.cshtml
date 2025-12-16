@@ -1,0 +1,181 @@
+﻿@using HotelApplication.Models.Entities
+@model IEnumerable<HotelApplication.Models.Dtos.Room.RoomDto>
+@{
+    ViewData["Title"] = "Номери";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 text-gray-800"><i class="fas fa-door-open"></i> Номерний фонд</h1>
+        <a asp-action="Create" class="btn btn-primary shadow-sm">
+            <i class="fas fa-plus"></i> Додати кімнату
+        </a>
+    </div>
+
+    <div class="card shadow mb-4 border-0">
+        <div class="card-header bg-white py-3">
+            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-filter"></i> Пошук та фільтрація</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Index">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label small text-muted">Тип номера</label>
+                        <select name="searchType" class="form-select">
+                            <option value="">Всі типи</option>
+                            @foreach (var type in ViewBag.RoomTypes)
+                            {
+                                if (ViewBag.CurrentType == type)
+                                {
+                                    <option value="@type" selected>@type</option>
+                                }
+                                else
+                                {
+                                    <option value="@type">@type</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small text-muted">Статус</label>
+                        <select name="searchStatus" class="form-select">
+                            <option value="">Всі статуси</option>
+                            @foreach (var status in ViewBag.RoomStatuses)
+                            {
+                                if (ViewBag.CurrentStatus == status)
+                                {
+                                    <option value="@status" selected>@status</option>
+                                }
+                                else
+                                {
+                                    <option value="@status">@status</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small text-muted mb-0">Ціновий діапазон</label>
+
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small">
+                                <span>Від:</span>
+                                <span class="fw-bold text-primary" id="minPriceValue">@(ViewBag.CurrentMinPrice ?? 0)</span>
+                            </div>
+                            <input type="range" class="form-range"
+                                   name="minPrice"
+                                   id="minPriceRange"
+                                   min="0" max="10000" step="100"
+                                   value="@(ViewBag.CurrentMinPrice ?? 0)">
+                        </div>
+
+                        <div class="mb-0">
+                            <div class="d-flex justify-content-between small">
+                                <span>До:</span>
+                                <span class="fw-bold text-primary" id="maxPriceValue">@(ViewBag.CurrentMaxPrice ?? 10000)</span>
+                            </div>
+                            <input type="range" class="form-range"
+                                   name="maxPrice"
+                                   id="maxPriceRange"
+                                   min="0" max="10000" step="100"
+                                   value="@(ViewBag.CurrentMaxPrice ?? 10000)">
+                        </div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search"></i> Знайти</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary" title="Скинути"><i class="fas fa-times"></i></a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var room in Model)
+        {
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-top-0 shadow h-100 room-card overflow-hidden">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between
+                             @(room.Status == RoomStatus.Available.ToString() ? "bg-success text-white" :
+                                                    room.Status == RoomStatus.Occupied.ToString() ? "bg-danger text-white" : "bg-warning text-dark")">
+                    <h6 class="m-0 font-weight-bold">№ @room.RoomNumber</h6>
+                    <span class="badge bg-white text-dark">@room.Status</span>
+                </div>
+
+                    <div class="card-body p-0 position-relative">
+                    @if (!string.IsNullOrEmpty(room.Image))
+                        {
+                            <img src="@room.Image" class="w-100" style="height: 200px; object-fit: cover;" alt="Номер @room.RoomNumber">
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center bg-light text-secondary" style="height: 200px;">
+                                <i class="fas fa-bed fa-5x opacity-25"></i>
+                            </div>
+                        }
+
+                        <div class="p-3">
+                            <h5 class="card-title text-center text-primary mt-2">@room.Type</h5>
+                            <p class="card-text text-center text-muted small">@room.Description</p>
+                            <div class="d-flex justify-content-between border-top pt-3 mt-3">
+                                <span class="fw-bold fs-5">₴@room.PricePerNight.ToString("N0")<small class="fs-6 text-muted">/ніч</small></span>
+                                <span><i class="fas fa-user-friends"></i> @room.Capacity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@room.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+
+                        <button type="button"
+                                class="btn btn-sm btn-outline-danger btn-delete"
+                                data-url="@Url.Action("GetDeletePartial", "Rooms", new { id = room.Id })">
+                            Видалити
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-danger" role="status"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#minPriceRange').on('input', function() {
+                $('#minPriceValue').text($(this).val());
+            });
+
+            $('#maxPriceRange').on('input', function() {
+                $('#maxPriceValue').text($(this).val());
+            });
+
+
+            $('.btn-delete').click(function () {
+                var url = $(this).data('url');
+                var modal = $('#deleteModal');
+
+                modal.find('.modal-content').html(`
+                    <div class="modal-body text-center py-5">
+                        <div class="spinner-border text-danger" role="status"></div>
+                    </div>`);
+
+                var bootstrapModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+                bootstrapModal.show();
+
+                $.get(url, function (data) {
+                    modal.find('.modal-content').html(data);
+                });
+            });
+        });
+    </script>
+}

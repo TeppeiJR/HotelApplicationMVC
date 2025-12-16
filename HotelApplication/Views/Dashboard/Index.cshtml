@@ -1,0 +1,193 @@
+﻿@model HotelApplication.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Головна панель";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex align-items-center mb-4">
+        <div class="bg-primary text-white rounded p-3 me-3 shadow-sm">
+            <i class="fas fa-tachometer-alt fa-2x"></i>
+        </div>
+        <div>
+            <h1 class="h3 mb-0 text-gray-800 fw-bold">Головна панель</h1>
+            <small class="text-muted">Статистика готелю на @DateTime.Now.ToString("d MMMM yyyy")</small>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow h-100 overflow-hidden">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-muted text-uppercase fw-bold small mb-1">Всього кімнат</h6>
+                            <div class="fs-2 fw-bold text-dark">@Model.TotalRooms</div>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle">
+                            <i class="fas fa-door-open fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow h-100 overflow-hidden">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-muted text-uppercase fw-bold small mb-1">Доступно</h6>
+                            <div class="fs-2 fw-bold text-success">@Model.AvailableRooms</div>
+                        </div>
+                        <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle">
+                            <i class="fas fa-check-circle fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow h-100 overflow-hidden">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-muted text-uppercase fw-bold small mb-1">Зайнято</h6>
+                            <div class="fs-2 fw-bold text-danger">@Model.OccupiedRooms</div>
+                        </div>
+                        <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-circle">
+                            <i class="fas fa-bed fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow h-100 overflow-hidden">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-muted text-uppercase fw-bold small mb-1">Всього гостей</h6>
+                            <div class="fs-2 fw-bold text-info">@Model.TotalGuests</div>
+                        </div>
+                        <div class="bg-info bg-opacity-10 text-info p-3 rounded-circle">
+                            <i class="fas fa-users fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-calendar-day text-primary me-2"></i>Сьогодні</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row text-center h-100 align-items-center">
+                        <div class="col-6 border-end">
+                            <div class="d-flex flex-column align-items-center">
+                                <span class="badge bg-success bg-opacity-10 text-success mb-2 px-3 py-2 rounded-pill">
+                                    <i class="fas fa-arrow-down me-1"></i> Заїзди
+                                </span>
+                                <div class="display-4 fw-bold text-dark">@Model.TodayCheckIns</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-column align-items-center">
+                                <span class="badge bg-danger bg-opacity-10 text-danger mb-2 px-3 py-2 rounded-pill">
+                                    <i class="fas fa-arrow-up me-1"></i> Виїзди
+                                </span>
+                                <div class="display-4 fw-bold text-dark">@Model.TodayCheckOuts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow h-100 bg-gradient-success text-white" style="background: linear-gradient(45deg, #1cc88a 0%, #13855c 100%);">
+                <div class="card-body p-4 d-flex flex-column justify-content-center align-items-center position-relative overflow-hidden">
+                    <i class="fas fa-coins position-absolute" style="font-size: 10rem; opacity: 0.1; right: -20px; bottom: -20px;"></i>
+
+                    <h5 class="text-uppercase text-white-50 fw-bold mb-3"><i class="fas fa-wallet me-2"></i>Дохід за поточний місяць</h5>
+                    <div class="display-3 fw-bold">₴@Model.MonthlyRevenue.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white py-3 px-4 border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-gray-800"><i class="fas fa-history text-info me-2"></i>Останні бронювання</h5>
+                    <a asp-controller="Bookings" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                        Всі бронювання <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-muted text-uppercase small">
+                                <tr>
+                                    <th class="ps-4 py-3">Гість</th>
+                                    <th>Кімната</th>
+                                    <th>Заїзд</th>
+                                    <th>Виїзд</th>
+                                    <th>Сума</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.RecentBookings != null && Model.RecentBookings.Any())
+                                {
+                                    @foreach (var booking in Model.RecentBookings)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-bold text-dark">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-light rounded-circle p-2 me-2 text-secondary">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                    @booking.GuestName
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-light text-dark border">@booking.RoomInfo</span></td>
+                                            <td>@booking.CheckInDate.ToString("dd.MM.yyyy")</td>
+                                            <td>@booking.CheckOutDate.ToString("dd.MM.yyyy")</td>
+                                            <td class="fw-bold">₴@booking.TotalPrice.ToString("N0")</td>
+                                            <td>
+                                                @if (booking.IsPaid)
+                                                {
+                                                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">Оплачено</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-pill">Очікує</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted">
+                                            <i class="fas fa-inbox fa-3x mb-3 opacity-25"></i>
+                                            <p>Немає активних бронювань</p>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
