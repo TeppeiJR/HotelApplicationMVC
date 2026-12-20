@@ -6,7 +6,7 @@
 
 ### Опис проєкту
 
-HotelApplicationMVC — вебзастосунок для управління готелем та бронювання номерів, розроблений у межах курсової роботи на третьому курсі.
+HotelApplicationMVC — вебзастосунок для управління готелем та бронювання номерів, розроблений у межах курсової роботи.
 
 Метою розроблення є практичне застосування принципів об'єктно-орієнтованого програмування, проєктування архітектури вебзастосунків, роботи з базами даних та автоматизованого тестування програмного забезпечення.
 
@@ -84,7 +84,7 @@ dotnet run --launch-profile https
 
 ### Project Description
 
-HotelApplicationMVC is a web application for hotel management and room booking, developed as a third-year university course project.
+HotelApplicationMVC is a web application for hotel management and room booking, developed as a university course project.
 
 The purpose of the project is to gain practical experience in object-oriented programming, web application architecture, database management and automated software testing.
 
